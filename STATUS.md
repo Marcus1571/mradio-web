@@ -8,7 +8,11 @@ messages and `KB.md` are for).
 
 Part of this project's governance layer — see `~/governance/GOVERNANCE.md`
 for how this file fits into the overall system, and `~/governance/USER.md`
-for the operator's cross-project preferences that apply here too.
+for the operator's cross-project preferences that apply here too. This
+file stays generic like every other committed doc (see `AGENTS.md`) — for
+the operator's real deployment specifics (actual hostnames, IPs, box
+names), see the operator's own private, cross-project infra notes, kept
+outside this repo and never duplicated in here.
 
 ## What this is
 
@@ -21,7 +25,7 @@ not a wrapper around the terminal app. Read `README.md` for the pitch,
 
 - **v0.1.1 tagged and released, not pre-release.** `docker compose build
   && docker compose up` has now been run end-to-end for real (2026-09-05,
-  on the server/UNRAID via Tailscale SSH) — the sandbox limitation that blocked
+  on the server/Unraid via Tailscale SSH) — the sandbox limitation that blocked
   this for v0.1.0 (couldn't reach Docker Hub's blob CDN) doesn't apply
   outside that sandbox. Deployed behind Nginx Proxy Manager at
   `radio.example.com`, logged in, played a stream, got AI
@@ -79,7 +83,7 @@ were reviewed and left alone on purpose, not overlooked.
   update path. This also means **GitHub Releases are decorative here** —
   nothing in the app reads them, unlike mradio where every release had to
   exist or the self-update check would never see it.
-- **No mpv, no server-side audio.** the server is headless. Playback moved to the
+- **No mpv, no server-side audio.** The server is headless. Playback moved to the
   browser's own `<audio>` element. ICY "now playing" metadata, which mpv
   used to hand over via its IPC socket, is now parsed directly out of the
   proxied stream bytes (`backend/app/icy.py`).
@@ -3106,7 +3110,7 @@ wrong (expired token, network error, rate limit, real quota exhaustion).
 User reported the Test button failing ("ChatGPT/Codex did not respond.")
 while their own check of the real Codex CLI's `/usage` screen showed
 quota was fine. Root-caused by replicating the exact request
-`llm_codex()` makes directly inside the server's container and inspecting the
+`llm_codex()` makes directly inside the server container and inspecting the
 full response for once: a genuine `429` with
 `error.type: "usage_limit_reached"`, `plan_type: "go"`, and a
 `resets_at` Unix timestamp ~28 days out. Confirmed via response headers
@@ -3322,7 +3326,7 @@ integration had gotten wrong from the start:
 project's standing rule against shipping unverified external-API
 integrations) — a real curl round-trip against
 `https://generativelanguage.googleapis.com/v1beta/interactions` using
-the user's actual key, run from inside the server's container (not the
+the user's actual key, run from inside the server container (not the
 Mac dev machine — see the network-flakiness note below):
 - Success: `200`, `gemini-3.8-flash` genuinely works — confirming the
   compat shim's stale `/models` listing was the real bug, not the model
@@ -3346,7 +3350,7 @@ Mac dev machine — see the network-flakiness note below):
 
 **Apparent "network flakiness" during this verification, corrected**:
 `POST /v1beta/interactions` intermittently hung for 20-60s (both from
-the Mac dev machine and, later, from inside the server's container) while
+the Mac dev machine and, later, from inside the server container) while
 `GET /v1beta/models` on the same hostname and other HTTPS hosts (x.ai,
 google.com) all returned in under 0.5s. First assumed to be generic
 network flakiness — wrong. Root cause, found by testing the same POST
@@ -3784,7 +3788,7 @@ turn muddy at small sizes and that needed verifying separately.
 
 **Also caught while verifying**: the send-a-real-test-email step used
 a stale domain from this project's own memory file
-(`radio.example.com`) instead of the real one
+(`radio-old.example.com`) instead of the real one
 (`radio.example.com`, confirmed live in NPM) — the memory
 was simply wrong, not stale-but-once-correct. Corrected
 `infra_landscape.md` directly. Lesson already logged generally
