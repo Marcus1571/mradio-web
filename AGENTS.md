@@ -4,11 +4,26 @@ Permanent rules for working in this project. Changes rarely — this is not wher
 current status lives (see `STATUS.md`), where research findings live (see
 `findings.md`), or where per-provider AI strategy lives (see `AI.md`).
 
-This file is part of the operator's cross-project governance system — see
-`GOVERNANCE.md` for how it fits together, and `USER.md` (both live in the operator's
-Obsidian vault on the home server; read them at the start of every session)
-for rules that apply here *and* on every other project (do not duplicate those
-here; if a rule from `USER.md` seems relevant, just follow it, don't restate it).
+Read `GOVERNANCE.md` and `USER.md` from their working copy (the operator's private
+`governance` repository; see `GOVERNANCE.md`'s "The two fixed, universal files" section) at
+the start of any session in this project; they hold the operator's cross-project defaults.
+This file governs when those two disagree on a project-specific fact; general defaults yield
+to this project's own documented specifics, except cross-cutting principles (secrets
+handling, destructive-action caution, and the like), which still apply everywhere regardless
+of project.
+
+If a rule from `USER.md` seems relevant, follow it; do not restate it here.
+
+## Project-specific files and backups
+
+- **`AI.md` is this project's seventh file** (GOVERNANCE.md allows one where there is a real
+  need; decided 2026-09-10): the adopted strategy per AI provider, one section each,
+  rewritten in place as strategy changes. `findings.md` stays the evidence feed those
+  decisions come from.
+- **Docs mirror:** once per calendar day the operator works here (at most once, near the
+  end of the session), copy the six governance files plus `AI.md` to the operator's notes
+  vault, plain overwrite, no archive. Where and how: the operator's private landscape repo.
+  The repo stays authoritative: never read docs back from the vault.
 
 ## Verification discipline
 
@@ -151,8 +166,7 @@ committed file, not just `KB.md`/`README.md`.
 
 ## Release process
 
-Follow the universal release and deploy posting sequence in
-`USER.md`. All changes that touch shipped behavior go through it,
+Follow the universal release sequence in `GOVERNANCE.md`. All changes that touch shipped behavior go through it,
 regardless of perceived size — a data-only addition, a one-line bug fix, and a
 multi-file feature all go through the same steps.
 
@@ -160,7 +174,7 @@ mradio-web specifics:
 - Version lives in `frontend/package.json`.
 - `CHANGELOG.md` and `STATUS.md` are at repo root.
 - Build/lint before tagging: `npm run build` (and `npm run lint` if available).
-- Deploy command on the server (via SSH, as the operator's private notes describe):
+- Deploy command on the production host (how to reach it: the operator's private notes):
   ```
   ssh server
   cd /mnt/user/appdata/mradio-web/app
