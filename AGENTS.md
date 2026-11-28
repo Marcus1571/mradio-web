@@ -108,15 +108,22 @@ punctuation after pushing.
 
 All six governance files are committed to this public repo, `STATUS.md` included —
 it is not private, and must not carry real infra details even though it reads as
-internal dev history rather than a setup guide. No personal infra nicknames (e.g.
-"the server"), no real LAN IPs, no real domains, no personal container/stack names, anywhere
-in any committed file. Use placeholders: "the server," "your Unraid instance,"
-`192.168.1.10`, `radio.example.com`, "an existing Ollama/NIM setup you already run."
+internal dev history rather than a setup guide. No personal infra nicknames or
+hostnames, no real LAN or VPN IPs, no real domains, no real people's names or
+usernames (use "Alex" in examples), no personal container/stack names, anywhere in
+any committed file, commit messages and release notes included. Use placeholders:
+"the server," "your Unraid instance," `192.168.1.10`, `radio.example.com`, "an
+existing Ollama/NIM setup you already run." Before committing on the operator's Mac,
+check the changed files against the operator's list of real values:
+`grep -n -i -w -F -f ~/src/governance/.personal-values <files>`; the project's own
+name, the public account name and third-party product names are expected hits,
+anything else is a leak.
 Real deployment specifics belong in the operator's private notes (outside this
 repo), never in anything committed here — this was tightened 2026-09-09 after
 `STATUS.md`'s accumulated history was found carrying a real domain and box nickname
 that predated this rule; that history was scrubbed, and this rule now covers every
-committed file, not just `KB.md`/`README.md`.
+committed file, not just `KB.md`/`README.md`. The details crept back anyway, so on
+2026-11-28 the whole history was rewritten (`findings.md`, "Sanitization pass").
 
 ## Architecture decisions worth knowing (and why)
 
@@ -174,10 +181,10 @@ mradio-web specifics:
 - Version lives in `frontend/package.json`.
 - `CHANGELOG.md` and `STATUS.md` are at repo root.
 - Build/lint before tagging: `npm run build` (and `npm run lint` if available).
-- Deploy command on the production host (how to reach it: the operator's private notes):
+- Deploy on the production host (its name, reach and real paths: the operator's
+  private landscape repo). On an Unraid host the shape is:
   ```
-  ssh server
-  cd /mnt/user/appdata/mradio-web/app
+  cd <appdata>/mradio-web/app
   git pull
   docker compose build
   docker compose up -d

@@ -645,3 +645,32 @@ Scope: found during a separate, general secrets-exposure audit of the server's `
 **Not yet independently re-confirmed**: that a settings *save* from the app's own UI still works correctly post-fix. Should be unaffected by construction (same UID doing the write, same file, just narrower permissions), but this hasn't been manually re-verified through the actual UI flow yet — worth a quick check next time the operator is in mradio-web's settings page.
 
 **This is a live-server/deployment fix, not a code fix** — nothing in this repo's own source needed to change, since the exposure was purely an OS-level file permission on the deployed instance, not how the app itself handles secrets. Full audit context (including a second, unrelated finding — an orphaned NPM install's exposed key file) lives in the `homelab-audit` repo's `findings.md`/`STATUS.md`, 2026-09-18 "secrets-in-config audit" entries.
+
+## Sanitization pass (2026-11-28)
+
+Scope: the repo is public, but real details had crept back into the committed docs
+and history despite the 2026-09-09 scrub: the production host's nickname and
+hostnames, a home dynamic-DNS domain, LAN and VPN addresses, a private repo's name,
+the operator's real name and email (in ~300 commit authors and `Co-authored-by`
+trailers), and a real user's username.
+
+Done, following the operator's governance rule for public repos:
+
+1. **History rewritten** with `git filter-repo` over every branch and tag: literal
+   and regex replacements to the placeholders in `AGENTS.md`, the same rules applied
+   to commit and tag messages, and a mailmap moving the author email to the GitHub
+   noreply address. All commit hashes changed; tags were moved to the rewritten
+   commits.
+2. **Current files** reworded by hand where the replacement read badly
+   (`AGENTS.md`'s genericity rule and deploy block). The real deploy facts moved to
+   the operator's private notes.
+3. **GitHub objects:** the 7 release notes and the 1 pull-request description that
+   carried real values were edited through the API.
+4. **Checks:** a search of the full rewritten history, messages and authorship for
+   the operator's list of real values (zero hits besides the project's own name, the
+   public account name and third-party product names), and a full-history gitleaks
+   scan (no leaks).
+
+Verdict: done in the repo. Not reachable by a force-push: GitHub keeps the old
+pull-request refs (`refs/pull/1…10/head`) and serves old commits by hash until GitHub
+Support purges them; that request is the operator's decision.
