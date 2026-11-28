@@ -23,6 +23,10 @@ not a wrapper around the terminal app. Read `README.md` for the pitch,
 
 ## Status
 
+- **2026-11-28: sanitization pass, docs and history only (no release).** The whole history was rewritten
+  to remove real infra details and personal names (`findings.md`, "Sanitization pass"); every commit hash
+  changed, so any older clone must be replaced with a fresh one. Open: GitHub still serves the old commits by
+  hash until GitHub Support purges them (operator's decision).
 - **v1.33.3 — the image installs Debian security updates at build time; deployed 2026-11-08.** No behavior change:
   clears two HIGH zlib vulnerabilities fixed in Debian before the official python image caught up. Rollback image
   `app-mradio-web:rollback-v1.33.2` on the server.
