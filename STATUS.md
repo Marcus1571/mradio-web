@@ -6,6 +6,14 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
+**2026-11-29:** the server's deploy checkout was still on the pre-sanitization
+history and could no longer fast-forward; hard-reset to `origin/main` (content
+verified first: only the sanitized comment in the compose file differs). The
+image was then rebuilt on a fresh base (`docker compose build --pull`) and
+recreated — same one HIGH (`libzstd1`) as the other own images that day; rescan
+clean. No code change: v1.33.3's build-time `apt-get upgrade` already covered
+it, the image just predated the Debian fix.
+
 Part of this project's governance layer — see `~/governance/GOVERNANCE.md`
 for how this file fits into the overall system, and `~/governance/USER.md`
 for the operator's cross-project preferences that apply here too. This
