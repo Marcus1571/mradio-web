@@ -6,6 +6,8 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
+**2026-12-06: security-only fresh-base rebuild.** Updated Debian OpenSSL packages from 3.5.9 to 3.5.10; Trivy now reports 0 fixable HIGH/CRITICAL findings (six fixable package findings cleared), with 47 HIGH findings remaining without published fixes. The deployed image serves the frontend with HTTP 200. No application dependency changes were needed.
+
 **2026-11-29:** the server's deploy checkout was still on the pre-sanitization
 history and could no longer fast-forward; hard-reset to `origin/main` (content
 verified first: only the sanitized comment in the compose file differs). The
