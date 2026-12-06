@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.33.4] - 2026-12-06
+
+Security maintenance, no app behavior change: refreshed the frontend lockfile to Vite 8.4.1 and source-map-js 1.3.0 (plus compatible transitive dependencies), clearing the two HIGH npm advisories reported during `npm ci`. `npm audit` reports zero vulnerabilities. The fresh-base rebuild also updates Debian OpenSSL to 3.5.10-1~deb13u1.
+
 ## [1.33.3] - 2026-11-08
 
 Security maintenance, no app behavior change: the backend image now runs `apt-get upgrade` while building, because the official `python:3.11-slim` image can lag Debian's security fixes by days. Clears two HIGH zlib vulnerabilities (CVE-2026-76844, CVE-2026-85091) that Debian had already fixed.
