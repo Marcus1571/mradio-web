@@ -159,6 +159,9 @@ committed file, not just `KB.md`/`README.md`. The details crept back anyway, so 
   deliberately avoiding the generic-AI-output look. It's an app dashboard, not a
   marketing page, so it doesn't follow a Hallmark landing-page macrostructure; the
   token/typography/motion discipline carried over, the page shape didn't.
+  Hallmark is installed per user (`npx skills add nutlope/hallmark -g`), not in this
+  repo; the project copy (1.1.0) was removed on 2026-12-06. Version 2.0.0 only fires on an
+  existing design when named (`/hallmark audit <path>`).
 
 ## Deliberately not done (and why)
 
