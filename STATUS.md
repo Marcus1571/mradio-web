@@ -6,7 +6,7 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
-**2026-12-06: security-only fresh-base rebuild.** Updated Debian OpenSSL packages from 3.5.9 to 3.5.10; Trivy now reports 0 fixable HIGH/CRITICAL findings (six fixable package findings cleared), with 47 HIGH findings remaining without published fixes. The deployed image serves the frontend with HTTP 200. No application dependency changes were needed.
+**2026-12-06: security maintenance.** The fresh-base rebuild updates Debian OpenSSL from 3.5.9 to 3.5.10, clearing the six fixable image findings. The frontend lockfile now pins Vite 8.4.1 and source-map-js 1.3.0, clearing the two HIGH npm advisories reported by `npm ci`; `npm audit` reports 0 vulnerabilities. Trivy on the fresh-base image reported 0 fixable HIGH/CRITICAL findings (47 HIGH without published fixes). The deployed image previously served the frontend with HTTP 200; the frontend dependency refresh still needs a new release/deploy.
 
 **2026-11-29:** the server's deploy checkout was still on the pre-sanitization
 history and could no longer fast-forward; hard-reset to `origin/main` (content
@@ -37,6 +37,7 @@ not a wrapper around the terminal app. Read `README.md` for the pitch,
   to remove real infra details and personal names (`findings.md`, "Sanitization pass"); every commit hash
   changed, so any older clone must be replaced with a fresh one. Open: GitHub still serves the old commits by
   hash until GitHub Support purges them (operator's decision).
+- **v1.33.4 — frontend security dependency refresh; pending release/deploy.** Vite 8.4.1 and source-map-js 1.3.0 are locked; npm audit reports 0 vulnerabilities. No app behavior change.
 - **v1.33.3 — the image installs Debian security updates at build time; deployed 2026-11-08.** No behavior change:
   clears two HIGH zlib vulnerabilities fixed in Debian before the official python image caught up. Rollback image
   `app-mradio-web:rollback-v1.33.2` on the server.
