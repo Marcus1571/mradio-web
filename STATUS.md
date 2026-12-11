@@ -6,6 +6,13 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
+**2026-12-11: rebuild only, no code change (live version unchanged, v1.33.4).** The weekly image scan found 2 fixable HIGH
+in the running image: Debian glibc (`libc6`, `libc-bin` 2.41-12+deb13u5, fixed in deb13u6), published after the 12-06 build.
+The deploy checkout was pulled (two docs/skill-only commits) and the image rebuilt with `docker compose build --no-cache`:
+`build.pull: true` fetches fresh base images, but a cached `apt-get -y upgrade` layer would have kept the old glibc. Trivy on
+the new image: 0 fixable HIGH/CRITICAL; container recreated (`docker compose up -d`), HTTP 200, no errors in the log.
+Rollback image kept on the host as `app-mradio-web:rollback-20261211`.
+
 **2026-12-06: security maintenance, v1.33.4 deployed.** The fresh-base build updates Debian OpenSSL from 3.5.9 to 3.5.10, clearing the six fixable image findings. The frontend lockfile now pins Vite 8.4.1 and source-map-js 1.3.0, clearing the two HIGH npm advisories; `npm audit` reports 0 vulnerabilities. The running image returns HTTP 200, serves bundle version 1.33.4, and has OpenSSL 3.5.10-1~deb13u1. Trivy reports 0 fixable HIGH/CRITICAL and 47 HIGH without published fixes.
 
 **2026-11-29:** the server's deploy checkout was still on the pre-sanitization
