@@ -6,9 +6,9 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
-**2026-12-14: v1.34.0, admin-only ZT/TS switch in the top bar.** Jumps between the install's Cloudflare Zero Trust
+**2026-12-14: v1.34.0 deployed, admin-only ZT/TS switch in the top bar.** Jumps between the install's Cloudflare Zero Trust
 address and its Tailscale address (fallback when Cloudflare is blocked during LaLiga). Addresses come from
-`MRADIO_URL_ZT`/`MRADIO_URL_TS` (KB §14); on the server they live in the deploy checkout's untracked override file.
+`MRADIO_URL_ZT`/`MRADIO_URL_TS` (KB §14); on the server they live in the deploy checkout's untracked override file. Verified live: bundle 1.34.0, endpoint admin-gated (401 without a session), both variables set in the container. Rollback image `app-mradio-web:rollback-v1.33.4`.
 
 **2026-12-11: rebuild only, no code change (live version unchanged, v1.33.4).** The weekly image scan found 2 fixable HIGH
 in the running image: Debian glibc (`libc6`, `libc-bin` 2.41-12+deb13u5, fixed in deb13u6), published after the 12-06 build.
@@ -48,7 +48,7 @@ not a wrapper around the terminal app. Read `README.md` for the pitch,
   to remove real infra details and personal names (`findings.md`, "Sanitization pass"); every commit hash
   changed, so any older clone must be replaced with a fresh one. Open: GitHub still serves the old commits by
   hash until GitHub Support purges them (operator's decision).
-- **v1.34.0 — admin-only ZT/TS address switch in the top bar (KB §14).**
+- **v1.34.0 — admin-only ZT/TS address switch in the top bar (KB §14); deployed 2026-12-14.**
 - **v1.33.4 — frontend security dependency refresh; deployed 2026-12-06.** Vite 8.4.1 and source-map-js 1.3.0 are locked; npm audit reports 0 vulnerabilities. No app behavior change.
 - **v1.33.3 — the image installs Debian security updates at build time; deployed 2026-11-08.** No behavior change:
   clears two HIGH zlib vulnerabilities fixed in Debian before the official python image caught up. Rollback image
