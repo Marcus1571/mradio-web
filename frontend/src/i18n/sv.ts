@@ -24,6 +24,7 @@ const sv: Dict = {
     themeJade: 'Jade',
     themeHarbor: 'Hamn',
     reloadApp: 'Ladda om appen',
+    accessRoute: "Åtkomstväg: Zero Trust (ZT) eller Tailscale (TS)",
   },
   settings: {
     title: 'Inställningar',

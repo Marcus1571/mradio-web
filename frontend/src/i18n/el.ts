@@ -24,6 +24,7 @@ const el: Dict = {
     themeJade: 'Νεφρίτης',
     themeHarbor: 'Λιμάνι',
     reloadApp: 'Επαναφόρτωση εφαρμογής',
+    accessRoute: "Διαδρομή πρόσβασης: Zero Trust (ZT) ή Tailscale (TS)",
   },
   settings: {
     title: 'Ρυθμίσεις',

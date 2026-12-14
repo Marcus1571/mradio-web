@@ -48,6 +48,34 @@ a.app-version:hover {
   text-decoration: underline;
 }
 
+/* Admin-only ZT/TS switch: jumps between the install's two addresses. */
+.route-switch {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.route-switch button {
+  padding: 0 var(--space-2xs);
+  border-radius: 999px;
+  color: var(--ink-3);
+  line-height: 1.85;
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.route-switch button:hover {
+  color: var(--ink);
+}
+
+.route-switch button.active {
+  color: var(--paper);
+  background: var(--ink-2);
+  cursor: default;
+}
+
 .topbar-right {
   display: flex;
   align-items: center;
@@ -226,6 +254,12 @@ a.app-version:hover {
 @media (max-width: 420px) {
   .topbar-right > .dropdown-chip {
     display: none;
+  }
+
+  /* The ZT/TS switch stays (a phone on a mobile network hits the same
+     blocks); it just gives up its inner padding. */
+  .route-switch button {
+    padding: 0 3px;
   }
 }
 

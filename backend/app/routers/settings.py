@@ -1,3 +1,4 @@
+import os
 from typing import Literal
 
 from fastapi import APIRouter, Depends
@@ -8,6 +9,20 @@ from ..deps import require_admin
 from ..models import AISettingsUpdate, AITestResult
 
 router = APIRouter(prefix="/api/settings", tags=["settings"])
+
+
+@router.get("/access-urls")
+async def get_access_urls(admin: dict = Depends(require_admin)):
+    """The two addresses of this same install, for the admin-only ZT/TS
+    switch in the top bar: ZT = the Cloudflare Zero Trust (tunnel) name,
+    TS = the Tailscale name, the fallback for when Cloudflare is blocked
+    (Spanish ISPs block Cloudflare IPs during LaLiga matches). Read from
+    the environment so real hostnames never enter this public repo; the
+    switch only appears when both are set."""
+    return {
+        "zt": os.environ.get("MRADIO_URL_ZT", "").strip(),
+        "ts": os.environ.get("MRADIO_URL_TS", "").strip(),
+    }
 
 
 @router.get("/ai")
