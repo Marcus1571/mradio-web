@@ -24,6 +24,7 @@ const pt: Dict = {
     themeJade: 'Jade',
     themeHarbor: 'Porto',
     reloadApp: 'Recarregar aplicação',
+    accessRoute: "Via de acesso: Zero Trust (ZT) ou Tailscale (TS)",
   },
   settings: {
     title: 'Definições',

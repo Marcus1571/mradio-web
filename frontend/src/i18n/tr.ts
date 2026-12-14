@@ -24,6 +24,7 @@ const tr: Dict = {
     themeJade: 'Yeşim',
     themeHarbor: 'Liman',
     reloadApp: 'Uygulamayı yeniden yükle',
+    accessRoute: "Erişim yolu: Zero Trust (ZT) veya Tailscale (TS)",
   },
   settings: {
     title: 'Ayarlar',

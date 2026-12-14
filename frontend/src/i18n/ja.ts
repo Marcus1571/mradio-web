@@ -24,6 +24,7 @@ const ja: Dict = {
     themeJade: 'ジェイド',
     themeHarbor: 'ハーバー',
     reloadApp: 'アプリを再読み込み',
+    accessRoute: "アクセス経路: Zero Trust (ZT) または Tailscale (TS)",
   },
   settings: {
     title: '設定',

@@ -32,4 +32,9 @@ services:
       # Falls back to MRADIO_SPOTIFY_TOKEN_KEY for existing installs.
       - MRADIO_TOKEN_KEY=${MRADIO_TOKEN_KEY:-}
       - MRADIO_SPOTIFY_TOKEN_KEY=${MRADIO_SPOTIFY_TOKEN_KEY:-}
+      # Optional: two addresses of this same install (e.g. a Cloudflare
+      # tunnel name and a Tailscale name). When both are set, admins get a
+      # ZT/TS switch in the top bar that jumps between them. See KB.md.
+      - MRADIO_URL_ZT=${MRADIO_URL_ZT:-}
+      - MRADIO_URL_TS=${MRADIO_URL_TS:-}
     restart: unless-stopped

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
+import { api } from '../api/client'
 import { LANGUAGES } from '../i18n'
 import type { Language, TFunction } from '../i18n'
 import type { Theme } from '../api/types'
@@ -61,6 +62,12 @@ export function TopBar({
   const langRef = useRef<HTMLDivElement | null>(null)
   const [themeOpen, setThemeOpen] = useState(false)
   const themeRef = useRef<HTMLDivElement | null>(null)
+  const [routes, setRoutes] = useState<{ zt: string; ts: string } | null>(null)
+
+  useEffect(() => {
+    if (!user?.is_admin) return
+    api.get<{ zt: string; ts: string }>('/api/settings/access-urls').then(setRoutes, () => setRoutes(null))
+  }, [user?.is_admin])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -124,6 +131,24 @@ export function TopBar({
             </div>
           )}
         </div>
+        {user?.is_admin && routes?.zt && routes.ts && (
+          <div className="route-switch" role="group" aria-label={t('topbar.accessRoute')} title={t('topbar.accessRoute')}>
+            {(['zt', 'ts'] as const).map((key) => {
+              const active = new URL(routes[key]).origin === window.location.origin
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  className={active ? 'active' : ''}
+                  aria-pressed={active}
+                  onClick={() => { if (!active) window.location.href = routes[key] }}
+                >
+                  {key.toUpperCase()}
+                </button>
+              )
+            })}
+          </div>
+        )}
         <a
           className="app-version"
           href="https://github.com/Marcus1571/mradio-web/releases"

@@ -22,6 +22,7 @@ const en = {
     themeJade: 'Jade',
     themeHarbor: 'Harbor',
     reloadApp: 'Reload app',
+    accessRoute: "Access route: Zero Trust (ZT) or Tailscale (TS)",
   },
   settings: {
     title: 'Settings',

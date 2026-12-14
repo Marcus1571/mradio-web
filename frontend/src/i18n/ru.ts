@@ -24,6 +24,7 @@ const ru: Dict = {
     themeJade: 'Нефрит',
     themeHarbor: 'Гавань',
     reloadApp: 'Перезагрузить приложение',
+    accessRoute: "Маршрут доступа: Zero Trust (ZT) или Tailscale (TS)",
   },
   settings: {
     title: 'Настройки',

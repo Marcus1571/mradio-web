@@ -24,6 +24,7 @@ const he: Dict = {
     themeJade: 'ירקן',
     themeHarbor: 'נמל',
     reloadApp: 'טען מחדש את האפליקציה',
+    accessRoute: "נתיב גישה: Zero Trust ‏(ZT) או Tailscale ‏(TS)",
   },
   settings: {
     title: 'הגדרות',
