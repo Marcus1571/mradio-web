@@ -932,3 +932,32 @@ Adding a station or a new genre is a data-only change — a new entry in
 genre-guessing for a user's own stream URLs, via `genre_of()`). Per
 `AGENTS.md`'s curated-data rule, station and genre changes are never added on
 the assistant's own initiative — the operator approves every one.
+
+## 14. Two addresses: the ZT/TS switch (optional)
+
+If the same install is reachable at two addresses, for example a
+Cloudflare Tunnel / Zero Trust name and a Tailscale name, admins can get a
+two-position **ZT / TS** switch in the top bar that jumps between them.
+The use case: some networks block one route at times (Spanish ISPs block
+Cloudflare IP ranges during LaLiga football matches), and the other one
+still works.
+
+Set both addresses in the container's environment (the checkout's
+untracked `docker-compose.override.yml`, or an `.env` next to
+`docker-compose.yml`):
+
+```yaml
+environment:
+  - MRADIO_URL_ZT=https://radio.example.com
+  - MRADIO_URL_TS=https://server.your-tailnet.ts.net:18000
+```
+
+- The switch shows only to admins, and only when **both** are set
+  (served by the admin-only `GET /api/settings/access-urls`).
+- The highlighted side is whichever address the browser is on now
+  (origin match); clicking the other side navigates there. If neither
+  matches (e.g. you opened the LAN address), neither is highlighted.
+- Sign-in cookies are per address, so the first visit to the other
+  address asks you to sign in once.
+- A Tailscale name needs HTTPS (`tailscale serve`), since browsers
+  upgrade a `.ts.net` name to HTTPS.

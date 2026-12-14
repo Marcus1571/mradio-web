@@ -102,7 +102,9 @@ but they're the ones that catch people out:
     Configuration*, under the gear/Advanced tab of the proxy host.
 
   [KB §3](KB.md#3-reverse-proxy-nginx-proxy-manager) has the full
-  walkthrough.
+  walkthrough, and if a second route such as Tailscale reaches the same
+  install, admins get a one-click
+  [switch between the two addresses](KB.md#14-two-addresses-the-ztts-switch-optional).
 - **AI liner notes are optional, and two providers have an unofficial
   sign-in option.** OpenCode is bundled and works out of the box;
   Ollama, NIM, Gemini, OpenRouter, and Grok's API-key mode just need a
@@ -134,6 +136,7 @@ See [`KB.md`](KB.md) for the full deployment reference:
 - [KB §11 — Analytics](KB.md#11-analytics)
 - [KB §12 — Spotify and Deezer playlist integration](KB.md#12-spotify-and-deezer-playlist-integration)
 - [KB §13 — Curated station genres](KB.md#13-curated-station-genres)
+- [KB §14 — Two addresses: the ZT/TS switch](KB.md#14-two-addresses-the-ztts-switch-optional)
 
 ---
 
