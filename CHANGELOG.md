@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.34.0] - 2026-12-14
+
+New admin-only **ZT / TS switch** in the top bar: jumps between two addresses of the same install (a Cloudflare Zero
+Trust name and a Tailscale name), for when one route is blocked (Spanish ISPs block Cloudflare during LaLiga matches).
+
+Behavior changes:
+- `backend/app/routers/settings.py`: new admin-only `GET /api/settings/access-urls`, returning `MRADIO_URL_ZT` and
+  `MRADIO_URL_TS` from the environment (empty strings when unset). Env, not settings.json, so real hostnames stay out
+  of this public repo and out of the UI.
+- `frontend/src/components/TopBar.tsx`: admins fetch those URLs once; when both are set, a two-position pill shows
+  left of the version. The side whose origin matches the current page is highlighted; the other navigates there.
+- `frontend/src/styles/dashboard.css`: `.route-switch` styles (pill matching the 28px top-bar chips; tighter padding
+  below 420px so it fits on a phone, where the same blocks apply).
+- `frontend/src/i18n/*.ts` (all 15 dictionaries): `topbar.accessRoute` tooltip/aria label.
+
+No behavior change:
+- `docker-compose.yml`: documents the two optional variables, passed through from the environment.
+- `KB.md` §14 and `README.md` links describe the setup.
+
 ## [1.33.4] - 2026-12-06
 
 Security maintenance, no app behavior change: refreshed the frontend lockfile to Vite 8.4.1 and source-map-js 1.3.0 (plus compatible transitive dependencies), clearing the two HIGH npm advisories reported during `npm ci`. `npm audit` reports zero vulnerabilities. The fresh-base rebuild also updates Debian OpenSSL to 3.5.10-1~deb13u1.
