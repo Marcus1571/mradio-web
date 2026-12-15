@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.35.2] - 2026-12-15
+
+Fix: on a phone the top bar's brand text painted straight over the admin ZT/TS switch (reported on an
+iPhone lock-screen-width viewport with the switch visible).
+
+Behavior changes:
+- `frontend/src/styles/dashboard.css`: below 720px the top bar is allowed to wrap (`flex-wrap: wrap` + a
+  `row-gap`). When the controls fit, the bar stays one line as before (verified unchanged at 600px and
+  pixel-identical at desktop 1280px); on a phone with the ZT/TS switch present it becomes two rows — brand
+  on top, all controls on the line below — the layout the operator asked for. The shed-chrome rules
+  (flag-only language picker, no version, no user name, Dashboard chip hidden ≤420px) are unchanged.
+
 ## [1.35.1] - 2026-12-15
 
 Fix: iOS showed the app icon with white corners (lock-screen media player and home-screen icon). All four
