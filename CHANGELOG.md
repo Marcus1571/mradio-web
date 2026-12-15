@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.35.0] - 2026-12-15
+
+ZT / TS switch follow-ups: hovering a side shows its address, and an installed app (PWA) keeps both addresses inside
+its own window.
+
+Behavior changes:
+- `frontend/src/components/TopBar.tsx`: each ZT/TS button's tooltip is the URL it would open.
+- `backend/app/main.py`: `/manifest.webmanifest` is now served by the backend from the static file, adding
+  `scope_extensions` for the other ZT/TS origin when both `MRADIO_URL_ZT` and `MRADIO_URL_TS` are set. New
+  `/.well-known/web-app-origin-association` lists both origins' app ids (`<origin>/`) with scope `/`. Was broken:
+  in an app installed from one address, switching to the other showed Chrome's out-of-scope URL bar, whose X
+  returned to the install address. Chrome 139+ honours `scope_extensions` once the installed app refreshes its
+  manifest. Without both variables the manifest is unchanged and the association file is `{}`.
+
 ## [1.34.0] - 2026-12-14
 
 New admin-only **ZT / TS switch** in the top bar: jumps between two addresses of the same install (a Cloudflare Zero

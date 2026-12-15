@@ -1,9 +1,12 @@
+import json
 import logging
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import Scope
@@ -179,5 +182,31 @@ if STATIC_DIR.is_dir():
     @app.get("/deezer-callback", include_in_schema=False)
     async def deezer_callback_page(status: str = "connected", detail: str = ""):
         return _callback_response("Deezer", status, detail)
+
+    def _access_origins() -> list[str]:
+        """Origins of the ZT/TS addresses (KB section 14), when both are set."""
+        urls = [os.environ.get(k, "").strip() for k in ("MRADIO_URL_ZT", "MRADIO_URL_TS")]
+        if not all(urls):
+            return []
+        return [f"{u.scheme}://{u.netloc}" for u in map(urlsplit, urls)]
+
+    # An installed app (PWA) treats any other origin as out of scope: Chrome
+    # shows a URL bar whose X returns to the app's start address. Declaring
+    # the other ZT/TS address in scope_extensions, confirmed by an association
+    # file on that address, keeps both inside the app window.
+    @app.get("/manifest.webmanifest", include_in_schema=False)
+    async def web_manifest(request: Request):
+        manifest = json.loads((STATIC_DIR / "manifest.webmanifest").read_text())
+        others = [o for o in _access_origins() if urlsplit(o).netloc != request.headers.get("host")]
+        if others:
+            manifest["scope_extensions"] = [{"type": "origin", "origin": o} for o in others]
+        return JSONResponse(manifest, media_type="application/manifest+json",
+                            headers={"Cache-Control": "no-cache"})
+
+    @app.get("/.well-known/web-app-origin-association", include_in_schema=False)
+    async def web_app_origin_association():
+        # App id = start_url "/" resolved against the origin it was installed from.
+        return JSONResponse({f"{o}/": {"scope": "/"} for o in _access_origins()},
+                            headers={"Cache-Control": "no-cache"})
 
     app.mount("/", _CacheAwareStaticFiles(directory=STATIC_DIR, html=True), name="static")

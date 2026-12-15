@@ -961,3 +961,9 @@ environment:
   address asks you to sign in once.
 - A Tailscale name needs HTTPS (`tailscale serve`), since browsers
   upgrade a `.ts.net` name to HTTPS.
+- Hovering a side shows the address it opens.
+- Installed as an app (PWA), both addresses stay inside the app window:
+  the backend adds the other address to the manifest's `scope_extensions`
+  and serves `/.well-known/web-app-origin-association` for both (Chrome
+  139+). An app installed before v1.35.0 picks this up when Chrome next
+  refreshes its manifest; reinstalling forces it.
