@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.35.1] - 2026-12-15
+
+Fix: iOS showed the app icon with white corners (lock-screen media player and home-screen icon). All four
+raster icons in `frontend/public/` had their rounded-corner shape baked in as transparent pixels outside the
+rounded shape; iOS composites an icon's transparent areas over white instead of applying its own mask, so
+every corner turned white. (Android/Chrome install icons inherited the same baked shape, which could also
+double-mask.)
+
+No behavior change:
+- `frontend/public/apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`:
+  regenerated fully opaque — the `#111419` background now extends to all four edges with no transparency and
+  no baked corner radius (iOS masks the squircle shape itself). Bolt mark, tile color and placement unchanged
+  from the existing icons. The maskable variant now actually carries its documented safe zone: its bolt is
+  ~10% smaller (282×270 vs 315×302 on the 512 tile) so the mark fits inside the inner-80% circle Android
+  masks with, which the old file never did (it was byte-identical in placement to the regular icon).
+- Regeneration method (for the next time the mark changes): headless Chromium screenshot of an HTML tile
+  (`background: rgb(17,20,25)`, centered `<img src="favicon.svg">` at the size below), one render per icon at
+  exactly its pixel size, `--force-device-scale-factor=1`. Plain SVG rasterizers that were tried could not be
+  used: cairosvg silently renders the bolt solid black (it does not support the SVG's `color(display-p3 …)`
+  fills). Bolt sizes: 315×302 on 512/regular, 282×270 on 512/maskable, 118×113 on 192, 111×106 on 180.
+
 ## [1.35.0] - 2026-12-15
 
 ZT / TS switch follow-ups: hovering a side shows its address, and an installed app (PWA) keeps both addresses inside
