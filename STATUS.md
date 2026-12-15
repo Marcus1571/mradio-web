@@ -6,6 +6,11 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
+**2026-12-15: v1.35.1 deployed, iOS icon white-corner fix.** The lock-screen media player (and home-screen icon)
+showed white corners because all four raster icons had their rounded shape baked in as transparent pixels; iOS fills
+transparent areas white instead of applying its own mask. Icons regenerated fully opaque (`#111419` to the edge, no
+baked radius; maskable now with a real inner-80% safe zone). Method and bolt sizes in the 1.35.1 CHANGELOG entry.
+
 **2026-12-15: v1.35.0 deployed, ZT/TS switch follow-ups.** Hovering a side shows its URL; an installed app keeps both addresses in
 its window (manifest `scope_extensions` + `/.well-known/web-app-origin-association`, served by the backend from the same two
 variables, KB §14). Before this, switching to TS inside the app showed Chrome's out-of-scope bar, whose X returned to ZT.
@@ -52,6 +57,7 @@ not a wrapper around the terminal app. Read `README.md` for the pitch,
   to remove real infra details and personal names (`findings.md`, "Sanitization pass"); every commit hash
   changed, so any older clone must be replaced with a fresh one. Open: GitHub still serves the old commits by
   hash until GitHub Support purges them (operator's decision).
+- **v1.35.1 — iOS icon white-corner fix; deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.35.0`.
 - **v1.35.0 — ZT/TS hover URLs; both addresses in scope of the installed app (KB §14); deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.34.0`.
 - **v1.34.0 — admin-only ZT/TS address switch in the top bar (KB §14); deployed 2026-12-14.**
 - **v1.33.4 — frontend security dependency refresh; deployed 2026-12-06.** Vite 8.4.1 and source-map-js 1.3.0 are locked; npm audit reports 0 vulnerabilities. No app behavior change.
