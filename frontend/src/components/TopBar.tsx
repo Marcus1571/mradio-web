@@ -141,6 +141,7 @@ export function TopBar({
                   type="button"
                   className={active ? 'active' : ''}
                   aria-pressed={active}
+                  title={routes[key]}
                   onClick={() => { if (!active) window.location.href = routes[key] }}
                 >
                   {key.toUpperCase()}
