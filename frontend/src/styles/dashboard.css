@@ -208,11 +208,21 @@ a.app-version:hover {
    smallest screens, shed the optional chrome and keep what you can't
    navigate without. The language picker keeps its flag but drops the
    label, the version number goes, and the brand loses its "player"
-   sub-label. The user menu and theme toggle always survive. */
+   sub-label. The user menu and theme toggle always survive.
+
+   Shedding is not enough any more since the admin ZT/TS switch joined
+   the bar: with it present the cluster still overflows a phone width
+   and the nowrap brand painted straight over the pill (2026-12-15).
+   So below 720px the bar is allowed to wrap: when everything fits it
+   stays one line, and on a phone it becomes two — brand on top, all
+   controls on the line below — which is exactly the layout the
+   operator asked for. */
 @media (max-width: 720px) {
   .topbar {
     padding: var(--space-xs) var(--space-sm);
     gap: var(--space-xs);
+    flex-wrap: wrap;
+    row-gap: var(--space-2xs);
   }
 
   .topbar-right {

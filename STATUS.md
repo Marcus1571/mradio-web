@@ -6,6 +6,11 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
+**2026-12-15: v1.35.2 deployed, phone top-bar wrap.** With the admin ZT/TS switch present, the brand text painted
+over the pill at phone width. Below 720px the top bar now wraps when it must: one line when the controls fit,
+two rows (brand on top, controls below) on a phone. Verified with a fixture linking the real CSS at 390/600/1280,
+light and dark; desktop pixel-identical.
+
 **2026-12-15: v1.35.1 deployed, iOS icon white-corner fix.** The lock-screen media player (and home-screen icon)
 showed white corners because all four raster icons had their rounded shape baked in as transparent pixels; iOS fills
 transparent areas white instead of applying its own mask. Icons regenerated fully opaque (`#111419` to the edge, no
@@ -57,6 +62,7 @@ not a wrapper around the terminal app. Read `README.md` for the pitch,
   to remove real infra details and personal names (`findings.md`, "Sanitization pass"); every commit hash
   changed, so any older clone must be replaced with a fresh one. Open: GitHub still serves the old commits by
   hash until GitHub Support purges them (operator's decision).
+- **v1.35.2 — phone top-bar wraps to two rows when the ZT/TS switch is present; deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.35.1`.
 - **v1.35.1 — iOS icon white-corner fix; deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.35.0`.
 - **v1.35.0 — ZT/TS hover URLs; both addresses in scope of the installed app (KB §14); deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.34.0`.
 - **v1.34.0 — admin-only ZT/TS address switch in the top bar (KB §14); deployed 2026-12-14.**
