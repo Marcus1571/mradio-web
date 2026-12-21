@@ -674,3 +674,31 @@ Done, following the operator's governance rule for public repos:
 Verdict: done in the repo. Not reachable by a force-push: GitHub keeps the old
 pull-request refs (`refs/pull/1…10/head`) and serves old commits by hash until GitHub
 Support purges them; that request is the operator's decision.
+
+## Silent playback in Microsoft Edge 159.0.4402.72 (2026-12-21)
+
+Symptom: in Edge on macOS (installed app and InPrivate alike) Play shows the station and
+title, but the timer sits at `00:00`, `cache 0.0s`, no sound, for about 45-47 s; then it
+plays normally. Users who press Stop or switch station before that never hear anything.
+
+Tested, each with a verdict:
+
+- Server and stream: the backend connects to the station and forwards bytes at once (title
+  parsed within 0.1 s). ✅ not the cause.
+- Network path (Cloudflare tunnel and the NPM address, HTTP/2 and HTTP/3, with Edge's media
+  request headers `Range: bytes=0-`, `Accept-Encoding: identity`): first byte in under 1 s,
+  about 230-310 KB in the first 3-4 s. ✅ not the cause.
+- Stream content as served by the proxy: valid MPEG frames from byte 0, 531 consecutive
+  frames, no leftover ICY bytes; `ffprobe` detects MP3 from the first 2 KB. ✅ not the cause.
+- Edge extensions: same delay in InPrivate. ✅ not the cause.
+- Edge `edge://media-internals`: pipeline `kStarting` at 0.5 s, `FFmpegDemuxer: created
+  audio stream` only at 45.9 s, then `kPlaying` at once. The wait is inside Edge's media
+  loader, before demuxing.
+- Same stream, fresh profiles, headless, timed by `canplay`: Chrome 159.0.8154.113 0.9 s,
+  Chromium 151 0.8 s, **Edge 159.0.4402.72 46.7 s**.
+
+Verdict: an Edge bug (Edge 159.0.4402.72 was installed 2026-12-19; its media log also shows
+a new `SymphoniaAudioDecoder`). Not an mradio-web defect; no code change. Unproven guess:
+46 s at 128 kbit/s plus the station's initial burst is about 1 MiB, so Edge may wait for
+1 MiB of data before starting the demuxer. Workaround: use Chrome (or another browser).
+Recheck after the next Edge update with the same headless timing.

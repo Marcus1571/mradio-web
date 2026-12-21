@@ -16,6 +16,10 @@ showed white corners because all four raster icons had their rounded shape baked
 transparent areas white instead of applying its own mask. Icons regenerated fully opaque (`#111419` to the edge, no
 baked radius; maskable now with a real inner-80% safe zone). Method and bolt sizes in the 1.35.1 CHANGELOG entry.
 
+**2026-12-21: no-sound report traced to Edge, no code change.** Edge 159.0.4402.72 on macOS waits about 46 s before it
+starts any live stream (timer stuck at 00:00); Chrome and Chromium start in under 1 s on the same stream. Server, network
+path and stream content all checked clean (`findings.md`, "Silent playback in Microsoft Edge"). Workaround: another browser.
+
 **2026-12-15: v1.35.0 deployed, ZT/TS switch follow-ups.** Hovering a side shows its URL; an installed app keeps both addresses in
 its window (manifest `scope_extensions` + `/.well-known/web-app-origin-association`, served by the backend from the same two
 variables, KB §14). Before this, switching to TS inside the app showed Chrome's out-of-scope bar, whose X returned to ZT.
