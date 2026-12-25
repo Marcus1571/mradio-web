@@ -66,6 +66,11 @@ not a wrapper around the terminal app. Read `README.md` for the pitch,
   to remove real infra details and personal names (`findings.md`, "Sanitization pass"); every commit hash
   changed, so any older clone must be replaced with a fresh one. Open: GitHub still serves the old commits by
   hash until GitHub Support purges them (operator's decision).
+- **2026-12-25: image rebuilt on a fresh base, no code change (no release).** A weekly image scan flagged a
+  fixable HIGH CVE in the Debian base packages (shadow-utils `passwd`/`login.defs`, CVE-2026-150246, local
+  privilege escalation). Redeployed v1.35.2 with `docker compose build --pull --no-cache`, then `up -d`:
+  plain `docker compose build` reuses the cached `apt-get -y upgrade` layer and would keep the old packages.
+  Re-scan: 0 fixable HIGH/CRITICAL; app answers 200.
 - **v1.35.2 — phone top-bar wraps to two rows when the ZT/TS switch is present; deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.35.1`.
 - **v1.35.1 — iOS icon white-corner fix; deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.35.0`.
 - **v1.35.0 — ZT/TS hover URLs; both addresses in scope of the installed app (KB §14); deployed 2026-12-15.** Rollback image `app-mradio-web:rollback-v1.34.0`.
