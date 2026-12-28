@@ -6,6 +6,8 @@ it from `git log`. Update it when the state changes; it's meant to stay
 short enough to actually be read, not a full history (that's what commit
 messages and `KB.md` are for).
 
+**History rewritten (2026-12-28):** commit author/committer emails in the whole public history changed from the personal Gmail address to the GitHub noreply address (`git filter-repo --mailmap`), force-pushed every branch and tag; file trees unchanged, releases intact. **Every commit hash recorded before 2026-12-28 in these docs is now stale** (pre-rewrite mirror backup on the Mac: `~/Backups/git-rewrite-2026-12-28/mradio-web.git`). LT's deploy checkout was moved to the rewritten copy of the deployed commit (identical code, no rebuild), and Hermes's clone to the new `main`. Any other clone must be re-synced (`git fetch --force --tags && git reset --hard origin/main`), never merged. GitHub may still serve old commits by hash until its own cleanup.
+
 **2026-12-15: v1.35.2 deployed, phone top-bar wrap.** With the admin ZT/TS switch present, the brand text painted
 over the pill at phone width. Below 720px the top bar now wraps when it must: one line when the controls fit,
 two rows (brand on top, controls below) on a phone. Verified with a fixture linking the real CSS at 390/600/1280,
