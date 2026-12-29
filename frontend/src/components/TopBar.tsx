@@ -20,8 +20,8 @@ const THEME_ICON: Record<Theme, ComponentType<IconProps>> = {
 }
 
 const THEME_LABEL_KEY: Record<Theme, string> = {
-  light: 'topbar.themeDay',
-  dark: 'topbar.themeNight',
+  light: 'topbar.themeLight',
+  dark: 'topbar.themeDark',
   sapphire: 'topbar.themeSapphire',
   jade: 'topbar.themeJade',
   harbor: 'topbar.themeHarbor',

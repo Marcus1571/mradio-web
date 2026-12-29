@@ -470,9 +470,9 @@ a.app-version:hover {
    light/dark selector pattern as index.css, so the manual theme
    toggle is honoured as well as the OS preference.
 
-   Harbor is light-like (dark ink on a light panel, same as Day) so it
+   Harbor is light-like (dark ink on a light panel, same as Light) so it
    gets the same treatment here. Sapphire/Jade are dark-like (light ink
-   on dark panel, same as Night) and correctly fall through to no
+   on dark panel, same as Dark) and correctly fall through to no
    treatment via the default (no explicit rule needed for them). */
 :root[data-theme="light"] .station-logo,
 :root[data-theme="harbor"] .station-logo {

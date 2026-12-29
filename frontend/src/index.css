@@ -103,7 +103,7 @@
 
 /* ---------- SAPPHIRE — deep saturated navy ("dark jewel tone") ----------
  * Explicit-pick only, never auto-selected by prefers-color-scheme (that
- * media query is inherently binary and stays reserved for Day/Night).
+ * media query is inherently binary and stays reserved for Light/Dark).
  * Anchored to Petrol/Deep-Navy references (see design-mockups/ in repo
  * root for the full design rationale and iteration history).
  */
