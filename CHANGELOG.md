@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.35.3] - 2026-12-29
+
+The theme picker's first two themes are named **Light** and **Dark** instead of Day and Night, the names the
+operator set on 2026-12-29 for the five themes every app of his shares (Light, Dark, Sapphire, Jade, Harbor).
+
+Behavior changes:
+- `frontend/src/i18n/{en,da,de,el,es,fr,he,it,ja,nb,nl,pt,ru,sv,tr}.ts`: keys `topbar.themeDay` /
+  `topbar.themeNight` renamed to `topbar.themeLight` / `topbar.themeDark`, with new labels: Light/Dark,
+  Lys/Mørk (da, nb), Hell/Dunkel, Φωτεινό/Σκοτεινό, Claro/Oscuro, Clair/Sombre, בהיר/כהה, Chiaro/Scuro,
+  ライト/ダーク, Licht/Donker, Claro/Escuro, Светлая/Тёмная, Ljust/Mörkt, Açık/Koyu.
+- `frontend/src/components/TopBar.tsx`: `THEME_LABEL_KEY` points `light`/`dark` at the renamed keys.
+
+No behavior change:
+- Stored values: the saved theme (per-user `config.json`, `theme` key) was always `light`/`dark`, never
+  `day`/`night`, so no saved choice changes and no mapping or migration is needed.
+- `frontend/src/index.css`, `frontend/src/styles/dashboard.css`: two comments say Light/Dark instead of
+  Day/Night. No palette or colour changed.
+
 ## [1.35.2] - 2026-12-15
 
 Fix: on a phone the top bar's brand text painted straight over the admin ZT/TS switch (reported on an
